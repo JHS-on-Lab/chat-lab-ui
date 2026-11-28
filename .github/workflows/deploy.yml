@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   id-token: write
@@ -84,3 +85,4 @@ jobs:
 
             export IMAGE_TAG=${{ github.sha }}
             docker compose -f docker-compose.ui.yml up -d
+            docker image prune -af --filter "until=168h"
